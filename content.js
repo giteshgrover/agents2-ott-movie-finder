@@ -67,10 +67,11 @@ async function findMoviesWithGemini(platforms, apiKey) {
         try {
             const jsonMatch = content.match(/\[[\s\S]*\]/);
             if (jsonMatch) {
+                console.log('JSON Response', jsonMatch[0]);
                 return JSON.parse(jsonMatch[0]);
             }
         } catch (parseError) {
-            console.warn('Failed to parse JSON response, using text fallback');
+            console.error('Failed to parse JSON response, using text fallback');
         }
 
         // Fallback: return structured data from text

@@ -62,39 +62,108 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
     }
 
-    // Orchestrator function - placeholder for Gemini 2.0 Flash integration
+    // Orchestrator function - calls content script to use Gemini 2.0 Flash API
     async function callOrchestrator(selectedPlatforms) {
         try {
             console.log('Orchestrator called with platforms:', selectedPlatforms);
             
-            // TODO: Replace this with actual Gemini 2.0 Flash API call
-            // For now, simulate API call with timeout
-            await new Promise(resolve => setTimeout(resolve, 2000));
+            // Get the active tab
+            const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
             
-            // Mock response - replace with actual Gemini response
-            const mockResults = [
-                {
-                    title: "The Matrix",
-                    description: "A computer hacker learns about the true nature of reality and his role in the war against its controllers.",
-                    platform: selectedPlatforms[0] || 'netflix'
-                },
-                {
-                    title: "Inception",
-                    description: "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.",
-                    platform: selectedPlatforms[1] || 'prime'
-                },
-                {
-                    title: "Interstellar",
-                    description: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
-                    platform: selectedPlatforms[0] || 'disney'
-                }
-            ];
+            if (!tab) {
+                throw new Error('No active tab found');
+            }
 
-            displayResults(mockResults);
+            // Check if the URL is valid for content script injection
+            const url = tab.url;
+            if (url.startsWith('chrome://') || url.startsWith('chrome-extension://') || url.startsWith('moz-extension://')) {
+                // For Chrome internal pages, call the API via background script
+                console.log('Chrome internal page detected, calling API via background script');
+                const response = await chrome.runtime.sendMessage({
+                    action: 'findMoviesDirect',
+                    platforms: selectedPlatforms,
+                    apiKey: CONFIG.GEMINI_API_KEY
+                });
+                
+                if (response.success) {
+                    console.log('Movies found via background script:', response.results);
+                    displayResults(response.results);
+                } else {
+                    throw new Error(response.error || 'Failed to find movies');
+                }
+                return;
+            }
+
+            // Try to inject content scripts if not already injected
+            try {
+                await chrome.scripting.executeScript({
+                    target: { tabId: tab.id },
+                    files: ['config.js', 'content.js']
+                });
+                console.log('Content scripts injected successfully');
+                
+                // Wait a moment for scripts to initialize
+                await new Promise(resolve => setTimeout(resolve, 100));
+            } catch (injectError) {
+                console.log('Content script injection failed, trying background script API call:', injectError.message);
+                // If injection fails, call API via background script
+                const response = await chrome.runtime.sendMessage({
+                    action: 'findMoviesDirect',
+                    platforms: selectedPlatforms,
+                    apiKey: CONFIG.GEMINI_API_KEY
+                });
+                
+                if (response.success) {
+                    console.log('Movies found via background script:', response.results);
+                    displayResults(response.results);
+                } else {
+                    throw new Error(response.error || 'Failed to find movies');
+                }
+                return;
+            }
+
+            // Send message to content script
+            const response = await chrome.tabs.sendMessage(tab.id, {
+                action: 'findMovies',
+                platforms: selectedPlatforms
+            });
+
+            if (response && response.success) {
+                console.log('Movies found:', response.results);
+                displayResults(response.results);
+            } else {
+                throw new Error(response?.error || 'Failed to find movies');
+            }
             
         } catch (error) {
             console.error('Error in orchestrator:', error);
-            showError('Failed to find movies. Please try again.');
+            
+            // Check if it's a connection error
+            if (error.message.includes('Could not establish connection') || 
+                error.message.includes('Receiving end does not exist')) {
+                // Try background script API call as fallback
+                try {
+                    console.log('Connection failed, trying background script API call as fallback');
+                    const response = await chrome.runtime.sendMessage({
+                        action: 'findMoviesDirect',
+                        platforms: selectedPlatforms,
+                        apiKey: CONFIG.GEMINI_API_KEY
+                    });
+                    
+                    if (response.success) {
+                        console.log('Movies found via background script fallback:', response.results);
+                        displayResults(response.results);
+                        return;
+                    } else {
+                        throw new Error(response.error || 'Failed to find movies');
+                    }
+                } catch (fallbackError) {
+                    console.error('Fallback also failed:', fallbackError);
+                    showError('Content script not loaded and background script API call failed. Please refresh the page and try again.');
+                }
+            } else {
+                showError(`Failed to find movies: ${error.message}. Please try again.`);
+            }
         } finally {
             hideLoadingState();
         }

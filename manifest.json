@@ -5,12 +5,18 @@
   "description": "Find movies across streaming platforms using AI",
   "permissions": [
     "activeTab",
-    "storage"
+    "storage",
+    "tabs",
+    "scripting"
   ],
   "host_permissions": [
     "https://*.google.com/*",
-    "https://*.openai.com/*"
+    "https://*.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
   ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Find Movies"
