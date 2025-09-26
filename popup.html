@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Finder</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 4L20 8H17L15 4H18Z" fill="#6366f1"/>
+                    <path d="M6 4L8 8H5L3 4H6Z" fill="#6366f1"/>
+                    <path d="M12 4L14 8H11L9 4H12Z" fill="#6366f1"/>
+                    <path d="M2 12H22V14H2V12Z" fill="#6366f1"/>
+                    <path d="M4 16H20V18H4V16Z" fill="#6366f1"/>
+                    <path d="M6 20H18V22H6V20Z" fill="#6366f1"/>
+                </svg>
+            </div>
+            <h1>Movie Finder</h1>
+            <p class="subtitle">Discover movies across your favorite streaming platforms</p>
+        </div>
+
+        <div class="platforms-section">
+            <h2>Select Platforms</h2>
+            <div class="platforms-grid">
+                <label class="platform-option">
+                    <input type="checkbox" id="netflix" value="netflix">
+                    <div class="platform-card netflix">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M8 8L16 16M16 8L8 16" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Netflix</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="prime" value="prime">
+                    <div class="platform-card prime">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Prime</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="disney" value="disney">
+                    <div class="platform-card disney">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6V18M6 12H18" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Disney</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="hulu" value="hulu">
+                    <div class="platform-card hulu">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 9H15V15H9V9Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Hulu</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="apple" value="apple">
+                    <div class="platform-card apple">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M8 12L12 8L16 12L12 16L8 12Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Apple TV+</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="hbo" value="hbo">
+                    <div class="platform-card hbo">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 9L15 15M15 9L9 15" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">HBO Max</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="paramount" value="paramount">
+                    <div class="platform-card paramount">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6V18M6 12H18" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Paramount+</span>
+                    </div>
+                </label>
+
+                <label class="platform-option">
+                    <input type="checkbox" id="peacock" value="peacock">
+                    <div class="platform-card peacock">
+                        <div class="platform-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="platform-name">Peacock</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button id="findMoviesBtn" class="find-movies-btn" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 21L16.514 16.506L21 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="10.5" cy="10.5" r="7.5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Find Movies
+            </button>
+        </div>
+
+        <div class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Finding your perfect movies...</p>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h3>Movie Recommendations</h3>
+            <div id="movieResults"></div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

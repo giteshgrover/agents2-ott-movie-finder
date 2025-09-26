@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 600px;
+    min-height: 700px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.header {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.platforms-section {
+    padding: 32px 24px;
+}
+
+.platforms-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #374151;
+}
+
+.platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.platform-option {
+    cursor: pointer;
+    position: relative;
+}
+
+.platform-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.platform-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: #f9fafb;
+    transition: all 0.2s ease;
+    min-height: 100px;
+}
+
+.platform-card:hover {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    transform: translateY(-1px);
+}
+
+.platform-option input[type="checkbox"]:checked + .platform-card {
+    border-color: #6366f1;
+    background: #eef2ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+}
+
+.platform-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 12px;
+    color: #6b7280;
+    transition: color 0.2s ease;
+}
+
+.platform-option input[type="checkbox"]:checked + .platform-card .platform-icon {
+    color: #6366f1;
+}
+
+.platform-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #374151;
+    transition: color 0.2s ease;
+}
+
+.platform-option input[type="checkbox"]:checked + .platform-card .platform-name {
+    color: #6366f1;
+}
+
+/* Platform-specific colors */
+.platform-option input[type="checkbox"]:checked + .netflix {
+    border-color: #e50914;
+    background: #fff1f1;
+}
+
+.platform-option input[type="checkbox"]:checked + .netflix .platform-icon,
+.platform-option input[type="checkbox"]:checked + .netflix .platform-name {
+    color: #e50914;
+}
+
+.platform-option input[type="checkbox"]:checked + .prime {
+    border-color: #00a8e1;
+    background: #f0f9ff;
+}
+
+.platform-option input[type="checkbox"]:checked + .prime .platform-icon,
+.platform-option input[type="checkbox"]:checked + .prime .platform-name {
+    color: #00a8e1;
+}
+
+.platform-option input[type="checkbox"]:checked + .disney {
+    border-color: #113ccf;
+    background: #eff6ff;
+}
+
+.platform-option input[type="checkbox"]:checked + .disney .platform-icon,
+.platform-option input[type="checkbox"]:checked + .disney .platform-name {
+    color: #113ccf;
+}
+
+.platform-option input[type="checkbox"]:checked + .hulu {
+    border-color: #1ce783;
+    background: #f0fdf4;
+}
+
+.platform-option input[type="checkbox"]:checked + .hulu .platform-icon,
+.platform-option input[type="checkbox"]:checked + .hulu .platform-name {
+    color: #1ce783;
+}
+
+.platform-option input[type="checkbox"]:checked + .apple {
+    border-color: #000000;
+    background: #f8f8f8;
+}
+
+.platform-option input[type="checkbox"]:checked + .apple .platform-icon,
+.platform-option input[type="checkbox"]:checked + .apple .platform-name {
+    color: #000000;
+}
+
+.platform-option input[type="checkbox"]:checked + .hbo {
+    border-color: #8b1538;
+    background: #fff1f3;
+}
+
+.platform-option input[type="checkbox"]:checked + .hbo .platform-icon,
+.platform-option input[type="checkbox"]:checked + .hbo .platform-name {
+    color: #8b1538;
+}
+
+.platform-option input[type="checkbox"]:checked + .paramount {
+    border-color: #0064ff;
+    background: #f0f7ff;
+}
+
+.platform-option input[type="checkbox"]:checked + .paramount .platform-icon,
+.platform-option input[type="checkbox"]:checked + .paramount .platform-name {
+    color: #0064ff;
+}
+
+.platform-option input[type="checkbox"]:checked + .peacock {
+    border-color: #ffc107;
+    background: #fffdf0;
+}
+
+.platform-option input[type="checkbox"]:checked + .peacock .platform-icon,
+.platform-option input[type="checkbox"]:checked + .peacock .platform-name {
+    color: #e6a100;
+}
+
+.action-section {
+    padding: 0 24px 32px;
+}
+
+.find-movies-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.find-movies-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.find-movies-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.find-movies-btn:disabled {
+    background: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.loading-section {
+    padding: 32px;
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e5e7eb;
+    border-top: 3px solid #6366f1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-section p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.results-section {
+    padding: 32px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.results-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #374151;
+}
+
+.movie-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+}
+
+.movie-card:hover {
+    border-color: #d1d5db;
+    transform: translateY(-1px);
+}
+
+.movie-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.movie-description {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.movie-platform {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #6366f1;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    margin-top: 8px;
+}
+
+/* Responsive adjustments */
+/* @media (max-width: 650px) {
+    .container {
+        width: 100%;
+        border-radius: 0;
+    }
+    
+    .platforms-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .platforms-grid {
+        grid-template-columns: 1fr;
+    }
+} */
